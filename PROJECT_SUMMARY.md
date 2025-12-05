@@ -1,12 +1,12 @@
-# 🗳️ Voting System Project — Complete Summary
+# Voting System Project — Complete Summary
 
-## Project Status: ✅ COMPLETE
+## Project Status: COMPLETE
 
 This is a beginner-friendly CLI + ORM voting system built with Python, SQLAlchemy, and Click.
 
 ---
 
-## 📁 Project Files
+## Project Files
 
 # Voting System Project — Complete Summary
 
