@@ -73,7 +73,6 @@ python -m src.voting_system results 1
 ### If you come back later:
 ```bash
 . .venv/bin/activate
-# Now you can run commands again
 ```
 
 ---

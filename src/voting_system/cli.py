@@ -5,7 +5,7 @@ from .db import get_session, init_db
 from .models import Election, Candidate, Voter, Vote
 
 
-# Database Setup
+
 @click.group()
 def cli():
     """Simple Voting App CLI.
@@ -21,6 +21,17 @@ def init():
     click.echo("Database created: voting.db (delete this file to reset).")
 
 
+@cli.command(name="clear-data", help="Remove all election data from the database.")
+def clear_data():
+    with get_session() as session:
+        session.query(Vote).delete()
+        session.query(Candidate).delete()
+        session.query(Voter).delete()
+        session.query(Election).delete()
+        session.commit()
+        click.echo("All election data cleared.")
+
+
 @cli.command(help="Run in interactive mode.")
 def interactive():
     click.echo("Voting System")
@@ -34,8 +45,7 @@ def interactive():
         click.echo("5. View results")
         click.echo("6. List elections")
         click.echo("7. List candidates")
-        click.echo("8. Help")
-        click.echo("9. Exit")
+        click.echo("8. Exit")
 
         choice = input("Choice: ").strip()
 
@@ -151,18 +161,6 @@ def interactive():
                 click.echo("Invalid ID")
 
         elif choice == "8":
-            click.echo("\nHelp:")
-            click.echo("1. Create election - Make a new election")
-            click.echo("2. Add candidate - Add someone to vote for in an election")
-            click.echo("3. Register voter - Sign up to vote with your email")
-            click.echo("4. Cast vote - Vote for a candidate")
-            click.echo("5. View results - See current vote counts")
-            click.echo("6. List elections - Show all elections")
-            click.echo("7. List candidates - Show candidates for an election")
-            click.echo("8. Help - Show this help message")
-            click.echo("9. Exit - Quit the program")
-
-        elif choice == "9":
             break
 
         else:
